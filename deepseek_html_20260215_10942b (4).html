@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afsa GFX • Generate Any App, Self‑Hosted</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0f;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #222;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f97316, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #f97316;
+      transition: color 0.2s;
+    }
+
+    .btn {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid #f97316;
+      color: #f97316;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #a855f7);
+      border: none;
+      color: white;
+      box-shadow: 0 4px 20px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(249, 115, 22, 0.5);
+    }
+
+    .btn-outline:hover {
+      background: #f97316;
+      color: white;
+    }
+
+    /* hero */
+    .hero {
+      padding: 5rem 0 3rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #ffffff, #f5d0b0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      max-width: 900px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .hero .highlight {
+      background: linear-gradient(135deg, #f97316, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #a0a0b0;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-buttons .btn {
+      padding: 0.8rem 2.5rem;
+      font-size: 1rem;
+    }
+
+    /* section titles */
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #a0a0b0;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    /* feature grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .feature-card {
+      background: #12121a;
+      border: 1px solid #222;
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: #f97316;
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -10px rgba(249, 115, 22, 0.2);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #f97316, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .feature-card p {
+      color: #b0b0c0;
+      font-size: 0.95rem;
+    }
+
+    /* app templates showcase */
+    .templates-showcase {
+      background: #0e0e14;
+      border-radius: 40px;
+      padding: 3rem 2rem;
+      margin: 4rem 0;
+    }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .template-item {
+      background: #1a1a24;
+      padding: 1.5rem;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .template-item h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .template-item i {
+      color: #f97316;
+    }
+
+    .template-item p {
+      color: #a0a0b0;
+      font-size: 0.9rem;
+      margin: 0.5rem 0 1rem;
+      flex: 1;
+    }
+
+    .template-tag {
+      background: #2d2d3a;
+      color: #f5d0b0;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      align-self: flex-start;
+    }
+
+    /* how it works */
+    .how-it-works {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 4rem 0;
+    }
+
+    .step {
+      flex: 1 1 200px;
+      text-align: center;
+      background: #12121a;
+      border-radius: 30px;
+      padding: 2rem 1rem;
+      border: 1px solid #2a2a35;
+    }
+
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #f97316, #a855f7);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      margin: 0 auto 1.5rem;
+      color: white;
+    }
+
+    .step h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .step p {
+      color: #a0a0b0;
+    }
+
+    /* why self-hosted */
+    .why-self {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+      margin: 4rem 0;
+    }
+
+    .why-content {
+      flex: 1 1 300px;
+    }
+
+    .why-content h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .why-content ul {
+      list-style: none;
+    }
+
+    .why-content li {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .why-content i {
+      color: #f97316;
+      font-size: 1.3rem;
+    }
+
+    .why-stats {
+      flex: 1 1 300px;
+      background: #12121a;
+      border-radius: 30px;
+      padding: 2rem;
+      border: 1px solid #2a2a35;
+    }
+
+    .stat-item {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f97316, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      color: #a0a0b0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.8rem;
+    }
+
+    /* cta */
+    .cta-section {
+      text-align: center;
+      background: linear-gradient(145deg, #12121a, #0a0a0f);
+      border: 1px solid #2a2a35;
+      border-radius: 60px;
+      padding: 4rem 2rem;
+      margin: 4rem 0 3rem;
+    }
+
+    .cta-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .cta-section .btn-primary {
+      padding: 1rem 3rem;
+      font-size: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    /* footer */
+    footer {
+      border-top: 1px solid #222;
+      padding: 2rem 0;
+      margin-top: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: #808090;
+      font-size: 0.9rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .social-links a:hover {
+      color: #f97316;
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <nav class="navbar">
+      <div class="logo">Afsa GFX</div>
+      <div class="nav-links">
+        <a href="#">Templates</a>
+        <a href="#">Generate</a>
+        <a href="#">Self-Host</a>
+        <a href="#">Pricing</a>
+      </div>
+      <a href="#" class="btn btn-outline">Console</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Generate any app, any site –<br><span class="highlight">fully self‑hosted</span></h1>
+      <p>From AI image generators to video editors, UGC ad creators to business software. Build once, resell forever. All open‑source, no royalties.</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primary">Start generating</a>
+        <a href="#" class="btn btn-outline">Browse templates</a>
+      </div>
+    </section>
+
+    <!-- Features: what you can build -->
+    <h2 class="section-title">Endless possibilities</h2>
+    <p class="section-subtitle">Choose from a growing library of app templates – all powered by cutting‑edge open‑source AI.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-paintbrush"></i></div>
+        <h3>AI Image Generator Apps</h3>
+        <p>Generate your own Midjourney‑like platforms. Built on Fooocus, FLUX.2, SDXL – runs on 4GB VRAM.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-video"></i></div>
+        <h3>AI Video Creator Apps</h3>
+        <p>Text‑to‑video with synced audio. Based on Ovi, optimised for consumer GPUs. Full pipeline included.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-scissors"></i></div>
+        <h3>Video Editing Suites</h3>
+        <p>Automated editing, TTS, transcription. Next.js frontend + FFmpeg + self‑hosted storage.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-bullhorn"></i></div>
+        <h3>UGC Ad Creators</h3>
+        <p>Turn product photos into cinematic ads. Pre‑built n8n workflows orchestrate vision & language models.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-code"></i></div>
+        <h3>Business Software</h3>
+        <p>CRM, dashboards, internal tools – generate full‑stack apps with self‑hosted databases.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-robot"></i></div>
+        <h3>Chatbots & Assistants</h3>
+        <p>Deploy your own ChatGPT‑like apps with RAG, multi‑model support via Open WebUI.</p>
+      </div>
+    </div>
+
+    <!-- App templates showcase (specific generated apps) -->
+    <div class="templates-showcase">
+      <h3 style="font-size: 1.8rem; text-align: center;">🚀 Popular app templates</h3>
+      <div class="templates-grid">
+        <div class="template-item">
+          <h4><i class="fas fa-cube"></i> Flux Image Studio</h4>
+          <p>FLUX.2‑based image generator with inpainting, upscaling. One‑click deploy.</p>
+          <span class="template-tag">image</span>
+        </div>
+        <div class="template-item">
+          <h4><i class="fas fa-cube"></i> Ovi Video Suite</h4>
+          <p>Generate talking‑head videos with audio from text. Multi‑language.</p>
+          <span class="template-tag">video</span>
+        </div>
+        <div class="template-item">
+          <h4><i class="fas fa-cube"></i> AI Video Editor Pro</h4>
+          <p>Next.js editor + FFmpeg + Baserow. Fully automated pipeline.</p>
+          <span class="template-tag">editing</span>
+        </div>
+        <div class="template-item">
+          <h4><i class="fas fa-cube"></i> UGC Ad Machine</h4>
+          <p>n8n workflow + vision models. Generate 100 ads/day from one photo.</p>
+          <span class="template-tag">UGC</span>
+        </div>
+        <div class="template-item">
+          <h4><i class="fas fa-cube"></i> Open WebUI Chat</h4>
+          <p>Multi‑user ChatGPT clone with file upload, RAG, and plugin support.</p>
+          <span class="template-tag">chat</span>
+        </div>
+        <div class="template-item">
+          <h4><i class="fas fa-cube"></i> SaaS Boilerplate</h4>
+          <p>Next.js + Stripe + PostgreSQL – ready to resell with your branding.</p>
+          <span class="template-tag">business</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <h2 class="section-title">Generate in 3 steps</h2>
+    <div class="how-it-works">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h4>Pick a template</h4>
+        <p>Browse our library of app blueprints – from AI tools to business software.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h4>Customize</h4>
+        <p>Set your branding, choose models, configure features via simple UI.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h4>Generate & Deploy</h4>
+        <p>Download ready‑to‑run code + Docker config. Self‑host on your own server.</p>
+      </div>
+    </div>
+
+    <!-- Why self‑hosted + stats -->
+    <div class="why-self">
+      <div class="why-content">
+        <h2>Why generate with Afsa GFX?</h2>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> <strong>You own the code</strong> – full source, no vendor lock‑in</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Resell unlimited</strong> – keep 100% of revenue</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Self‑hosted privacy</strong> – data never leaves your infrastructure</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Production‑ready</strong> – optimized Docker, one‑click deploy</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Always free updates</strong> – new templates added weekly</li>
+        </ul>
+      </div>
+      <div class="why-stats">
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">app templates</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">open‑source core</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">0%</div>
+          <div class="stat-label">royalties</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="cta-section">
+      <h2>Ready to build your software empire?</h2>
+      <p style="color: #b0b0c0; max-width: 500px; margin: 1rem auto;">Generate your first app for free – no credit card required. Deploy on your own server and start reselling today.</p>
+      <a href="#" class="btn btn-primary"><i class="fas fa-download" style="margin-right: 0.5rem;"></i>Start generating for free</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div>© 2026 Afsa GFX – generate anything, self‑host everything</div>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-discord"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
